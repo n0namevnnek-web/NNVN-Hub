@@ -77,7 +77,12 @@ local gameUrls = {
     [6381829480] = "https://raw.githubusercontent.com/n0namevnnek-web/King-Legacy/refs/heads/main/Key.lua",
 }
 
+-- Anime Dimensions uses multiple places for lobbies and runs.
+-- Keep the normal key-system route for every place in this universe.
 local url = gameUrls[game.PlaceId]
+if not url and game.GameId == 2655311011 then
+    url = "https://raw.githubusercontent.com/n0namevnnek-web/Anime-Dimension/refs/heads/main/Key.lua"
+end
 if url then
     task.wait(math.random())
     loadstring(game:HttpGet(url))()
